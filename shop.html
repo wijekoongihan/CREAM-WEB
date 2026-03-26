@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Silkora</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'silk-gold': '#d4af37',
+                        'silk-sand': '#f4ebd8',
+                        'silk-dark': '#1a1a1a',
+                        'silk-bg': '#faf9f6'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="font-sans text-silk-dark antialiased bg-silk-bg flex flex-col min-h-screen">
+
+    <!-- Navigation (Reused) -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center md:hidden">
+                    <button type="button" class="text-gray-600 hover:text-silk-dark focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                <div class="flex-shrink-0 flex items-center justify-center flex-1 md:flex-none md:justify-start">
+                    <a href="index.html" class="font-serif text-3xl font-bold tracking-widest text-silk-dark">SILKORA</a>
+                </div>
+                <div class="hidden md:flex flex-1 justify-center space-x-10">
+                    <a href="index.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">Home</a>
+                    <a href="shop.html" class="text-silk-dark hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-silk-gold">Shop</a>
+                    <a href="about.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">About</a>
+                    <a href="contact.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">Contact</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-silk-gold transition-colors">
+                        <i class="far fa-user text-lg"></i>
+                    </a>
+                    <button class="text-gray-600 hover:text-silk-gold transition-colors relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-silk-gold text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md">Home</a>
+                <a href="shop.html" class="block px-3 py-3 text-base font-medium text-silk-gold bg-gray-50 rounded-md">Shop</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md">About</a>
+                <a href="contact.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/30 z-[60] hidden backdrop-blur-sm" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-silk-bg/50">
+            <h2 class="font-serif text-2xl font-semibold">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-silk-dark">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div class="flex-1 p-6 overflow-y-auto" id="cart-items">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="p-6 border-t bg-gray-50 hidden" id="cart-footer">
+            <div class="flex justify-between mb-4 font-semibold text-lg">
+                <span>Subtotal</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="w-full bg-silk-dark text-white py-4 text-sm uppercase tracking-widest hover:bg-silk-gold transition-colors duration-300">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Shop Header -->
+    <div class="pt-32 pb-16 bg-silk-sand/30 text-center">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold text-silk-dark mb-4">Our Collection</h1>
+        <p class="text-gray-600 font-light max-w-2xl mx-auto px-4">Discover the perfect additions to your daily skincare ritual.</p>
+    </div>
+
+    <!-- Shop Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            
+            <!-- Product 1: The Main Silkora Cream -->
+            <div class="group">
+                <div class="relative overflow-hidden bg-white mb-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-500 aspect-square">
+                    <img src="assets/images/hero.png" alt="Silkora Deep Hydration Cream" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button onclick="addToCart('Silkora Deep Hydration Cream', 125, 'assets/images/hero.png')" class="bg-white text-silk-dark px-6 py-3 uppercase tracking-widest text-sm font-medium hover:bg-silk-gold hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                            Quick Add
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="flex justify-center text-silk-gold text-xs mb-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-silk-dark mb-2">Silkora Deep Hydration Cream</h3>
+                    <p class="text-gray-500 font-light text-sm mb-3 limit-lines">Our signature rich cream that melts into the skin.</p>
+                    <p class="text-lg font-medium text-silk-dark">$125.00</p>
+                </div>
+            </div>
+
+            <!-- Product 2: Night Recovery -->
+            <div class="group">
+                <div class="relative overflow-hidden bg-white mb-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-500 aspect-square">
+                    <!-- applying a distinct CSS filter to simulate a different jar -->
+                    <img src="assets/images/hero.png" alt="Silkora Night Recovery Cream" class="w-full h-full object-cover filter brightness-75 contrast-125 sepia-[.3] group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-4 left-4 bg-silk-dark text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded">Best Seller</div>
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <button onclick="addToCart('Silkora Night Recovery', 145, 'assets/images/hero.png')" class="bg-white text-silk-dark px-6 py-3 uppercase tracking-widest text-sm font-medium hover:bg-silk-gold hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                            Quick Add
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="flex justify-center text-silk-gold text-xs mb-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-silk-dark mb-2">Silkora Night Recovery</h3>
+                    <p class="text-gray-500 font-light text-sm mb-3">Intense overnight rejuvenation and repair mask.</p>
+                    <p class="text-lg font-medium text-silk-dark">$145.00</p>
+                </div>
+            </div>
+
+            <!-- Product 3: The Routine Bundle -->
+            <div class="group">
+                <div class="relative overflow-hidden bg-white mb-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-500 aspect-square flex items-center justify-center p-8">
+                    <!-- creating a visual layout for a bundle -->
+                    <div class="flex relative w-full h-full items-center justify-center">
+                         <img src="assets/images/hero.png" alt="Day Cream" class="w-2/3 h-2/3 object-cover absolute rounded-full shadow-lg left-0 z-10 filter brightness-105 group-hover:scale-105 transition-transform duration-700">
+                         <img src="assets/images/texture.png" alt="Texture" class="w-1/2 h-1/2 object-cover absolute rounded-full shadow-xl right-0 z-20 group-hover:-translate-y-2 transition-transform duration-700">
+                    </div>
+                   
+                    <div class="absolute top-4 left-4 bg-silk-gold text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded">Save 15%</div>
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-30">
+                        <button onclick="addToCart('The Ultimate Radiance Bundle', 229, 'assets/images/texture.png')" class="bg-white text-silk-dark px-6 py-3 uppercase tracking-widest text-sm font-medium hover:bg-silk-gold hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">
+                            Quick Add
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="flex justify-center text-silk-gold text-xs mb-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-silk-dark mb-2">The Ultimate Radiance Bundle</h3>
+                    <p class="text-gray-500 font-light text-sm mb-3">The complete Day and Night regimen.</p>
+                    <div class="flex items-center justify-center space-x-2">
+                        <p class="text-sm font-light text-gray-400 line-through">$270.00</p>
+                        <p class="text-lg font-medium text-silk-gold">$229.00</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer (Simplified for brevity but consistent) -->
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <a href="index.html" class="font-serif text-2xl font-bold tracking-widest text-silk-dark mb-4 block">SILKORA</a>
+            <p class="text-gray-500 font-light text-sm mb-6 max-w-md mx-auto">Elevating your daily skincare routine into a luxurious ritual.</p>
+            <p class="text-gray-400 text-xs">&copy; 2026 Silkora Beauty. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

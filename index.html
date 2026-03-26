@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silkora | Luxury Skincare</title>
+    <meta name="description" content="Discover Silkora, the ultimate luxury skincare cream for radiant, glowing skin.">
+    <!-- Tailwind CSS (via CDN with custom config) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'silk-gold': '#d4af37',
+                        'silk-gold-light': '#ebd68b',
+                        'silk-sand': '#f4ebd8',
+                        'silk-dark': '#1a1a1a',
+                        'silk-gray': '#6b7280',
+                        'silk-bg': '#faf9f6'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="font-sans text-silk-dark antialiased bg-silk-bg overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button type="button" class="text-gray-600 hover:text-silk-dark focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center justify-center flex-1 md:flex-none md:justify-start">
+                    <a href="index.html" class="font-serif text-3xl font-bold tracking-widest text-silk-dark">SILKORA</a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex flex-1 justify-center space-x-10">
+                    <a href="index.html" class="text-silk-dark hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-silk-gold">Home</a>
+                    <a href="shop.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">Shop</a>
+                    <a href="about.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">About</a>
+                    <a href="contact.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">Contact</a>
+                </div>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-silk-gold transition-colors">
+                        <i class="far fa-user text-lg"></i>
+                    </a>
+                    <button class="text-gray-600 hover:text-silk-gold transition-colors relative" id="cart-btn" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-silk-gold text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg overflow-hidden transition-all duration-300" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-medium text-silk-gold bg-gray-50 rounded-md">Home</a>
+                <a href="shop.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md transition-colors">Shop</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md transition-colors">About</a>
+                <a href="contact.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/30 z-[60] hidden backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-silk-bg/50">
+            <h2 class="font-serif text-2xl font-semibold">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-silk-dark transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div class="flex-1 p-6 overflow-y-auto flex flex-col items-center justify-center text-center" id="cart-empty-state">
+            <i class="fas fa-shopping-bag text-5xl text-gray-200 mb-4"></i>
+            <p class="text-gray-500">Your cart is currently empty.</p>
+            <a href="shop.html" class="mt-6 inline-block bg-silk-dark text-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-silk-gold transition-colors duration-300">Shop Now</a>
+        </div>
+        <div id="cart-items" class="flex-1 p-6 overflow-y-auto hidden">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="p-6 border-t bg-gray-50 hidden" id="cart-footer">
+            <div class="flex justify-between mb-4 font-semibold text-lg">
+                <span>Subtotal</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="w-full bg-silk-dark text-white py-4 text-sm uppercase tracking-widest hover:bg-silk-gold transition-colors duration-300 shadow-md hover:shadow-lg">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20 pb-0 h-screen flex items-center overflow-hidden bg-silk-sand">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent z-10 w-full md:w-2/3"></div>
+            <img src="assets/images/hero.png" alt="Silkora Luxury Cream" class="absolute inset-0 w-full h-full object-cover object-right animate-float scale-105 transform origin-center" style="animation-duration: 15s;">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full">
+            <div class="max-w-2xl">
+                <span class="block text-silk-gold text-sm font-semibold tracking-widest uppercase mb-4 animate-[fadeInUp_1s_ease-out_0.2s_forwards] opacity-0">The New Standard of Beauty</span>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-6 text-silk-dark animate-[fadeInUp_1s_ease-out_0.4s_forwards] opacity-0">
+                    Reveal Your <br><span class="italic text-silk-gold">True Radiance</span>
+                </h1>
+                <p class="text-lg text-gray-700 mb-10 max-w-lg font-light leading-relaxed animate-[fadeInUp_1s_ease-out_0.6s_forwards] opacity-0">
+                    Experience the transformative power of nature's finest ingredients. Silkora delivers unparalleled hydration and age-defying results for a luminous, youthful glow.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 animate-[fadeInUp_1s_ease-out_0.8s_forwards] opacity-0">
+                    <a href="shop.html" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-sm uppercase tracking-widest font-medium text-white bg-silk-dark hover:bg-silk-gold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Shop the Collection
+                    </a>
+                    <a href="about.html" class="inline-flex items-center justify-center px-8 py-4 border-2 border-silk-dark text-sm uppercase tracking-widest font-medium text-silk-dark bg-transparent hover:bg-silk-dark hover:text-white transition-all duration-300">
+                        Discover Our Story
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-silk-dark mb-4">The Silkora Promise</h2>
+                <div class="h-1 w-20 bg-silk-gold mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg font-light">Formulated meticulously to provide your skin with everything it needs and nothing it doesn't.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <!-- Feature 1 -->
+                <div class="p-8 hover:bg-silk-bg transition-colors duration-500 rounded-xl group">
+                    <div class="w-16 h-16 mx-auto bg-silk-sand rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-tint text-2xl text-silk-gold"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Deep Hydration</h3>
+                    <p class="text-gray-600 font-light leading-relaxed">Infused with hyaluronic acid and natural botanical extracts to lock in moisture for 48 hours.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-8 hover:bg-silk-bg transition-colors duration-500 rounded-xl group">
+                    <div class="w-16 h-16 mx-auto bg-silk-sand rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-leaf text-2xl text-silk-gold"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Clean Ingredients</h3>
+                    <p class="text-gray-600 font-light leading-relaxed">100% vegan, cruelty-free, and formulated without parabens, sulfates, or artificial fragrances.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-8 hover:bg-silk-bg transition-colors duration-500 rounded-xl group">
+                    <div class="w-16 h-16 mx-auto bg-silk-sand rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-sparkles text-2xl text-silk-gold"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold mb-3">Anti-Aging Complex</h3>
+                    <p class="text-gray-600 font-light leading-relaxed">Clinically proven peptides work synergistically to reduce the appearance of fine lines and boost elasticity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Divider / Quote -->
+    <section class="py-20 bg-silk-dark text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('assets/images/texture.png')] bg-cover bg-center"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <i class="fas fa-quote-left text-4xl text-silk-gold mb-6 opacity-50"></i>
+            <h2 class="text-3xl md:text-4xl font-serif font-light leading-snug mb-8">
+                "Silkora isn't just a cream; it's a daily ritual of self-love. The texture is divine, and the results speak for themselves."
+            </h2>
+            <p class="tracking-widest uppercase text-sm font-semibold text-silk-gold">- VOGUE Beauty Editor</p>
+        </div>
+    </section>
+
+    <!-- Ingredients Spotlight -->
+    <section class="py-24 bg-silk-bg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-1/2 relative">
+                    <div class="absolute -inset-4 bg-silk-gold/20 rounded-full blur-3xl opacity-50 animate-pulse"></div>
+                    <img src="assets/images/texture.png" alt="Silkora Texture" class="relative z-10 rounded-2xl shadow-2xl object-cover h-[500px] w-full hover:scale-[1.02] transition-transform duration-700">
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <span class="text-silk-gold text-sm font-semibold tracking-widest uppercase mb-4 block">The Formula</span>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-silk-dark mb-6">Velvety Perfection</h2>
+                    <p class="text-lg text-gray-600 mb-8 font-light leading-relaxed">
+                        Experience a texture unlike any other. Our patented micro-emulsion technology allows Silkora to melt instantly into your skin, delivering potent active ingredients deep into the epidermis without any greasy residue.
+                    </p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-silk-gold mt-1 mr-3"></i>
+                            <span class="text-gray-700"><strong>White Rose Extract:</strong> Soothes inflammation and brightens complexion.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-silk-gold mt-1 mr-3"></i>
+                            <span class="text-gray-700"><strong>Silk Peptides:</strong> Mimics the skin's natural structure to rebuild the barrier.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-silk-gold mt-1 mr-3"></i>
+                            <span class="text-gray-700"><strong>Squalane:</strong> Plant-derived hydration that locks in moisture weightlessly.</span>
+                        </li>
+                    </ul>
+                    <a href="about.html" class="inline-flex items-center text-silk-dark font-medium hover:text-silk-gold transition-colors underline-offset-4 hover:underline">
+                        Learn more about our ingredients <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="font-serif text-3xl font-bold tracking-widest text-silk-dark mb-6 block">SILKORA</a>
+                    <p class="text-gray-500 font-light mb-6">Elevating your daily skincare routine into a luxurious ritual of self-care.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-silk-bg flex items-center justify-center text-silk-dark hover:bg-silk-gold hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-silk-bg flex items-center justify-center text-silk-dark hover:bg-silk-gold hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-silk-bg flex items-center justify-center text-silk-dark hover:bg-silk-gold hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6 text-silk-dark">Shop</h4>
+                    <ul class="space-y-3 font-light text-gray-600">
+                        <li><a href="shop.html" class="hover:text-silk-gold transition-colors">All Products</a></li>
+                        <li><a href="shop.html" class="hover:text-silk-gold transition-colors">Moisturizers</a></li>
+                        <li><a href="shop.html" class="hover:text-silk-gold transition-colors">Serums</a></li>
+                        <li><a href="#" class="hover:text-silk-gold transition-colors">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6 text-silk-dark">About</h4>
+                    <ul class="space-y-3 font-light text-gray-600">
+                        <li><a href="about.html" class="hover:text-silk-gold transition-colors">Our Story</a></li>
+                        <li><a href="#" class="hover:text-silk-gold transition-colors">Ingredients</a></li>
+                        <li><a href="#" class="hover:text-silk-gold transition-colors">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-silk-gold transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6 text-silk-dark">Newsletter</h4>
+                    <p class="text-gray-500 font-light mb-4">Subscribe to receive 10% off your first order and exclusive access to new launches.</p>
+                    <form class="flex" action="javascript:void(0)">
+                        <input type="email" placeholder="Your email address" class="w-full px-4 py-3 bg-silk-bg border-none focus:ring-2 focus:ring-silk-gold outline-none text-sm font-light">
+                        <button type="submit" class="bg-silk-dark text-white px-6 py-3 hover:bg-silk-gold transition-colors">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">&copy; 2026 Silkora Beauty. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-silk-dark transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-silk-dark transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

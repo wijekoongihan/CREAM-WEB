@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Silkora</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'silk-gold': '#d4af37',
+                        'silk-sand': '#f4ebd8',
+                        'silk-dark': '#1a1a1a',
+                        'silk-bg': '#faf9f6'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="font-sans text-silk-dark antialiased bg-silk-bg">
+
+    <!-- Navigation (Reused) -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center md:hidden">
+                    <button type="button" class="text-gray-600 hover:text-silk-dark focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+                <div class="flex-shrink-0 flex items-center justify-center flex-1 md:flex-none md:justify-start">
+                    <a href="index.html" class="font-serif text-3xl font-bold tracking-widest text-silk-dark">SILKORA</a>
+                </div>
+                <div class="hidden md:flex flex-1 justify-center space-x-10">
+                    <a href="index.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">Home</a>
+                    <a href="shop.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">Shop</a>
+                    <a href="about.html" class="text-silk-dark hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-silk-gold">About</a>
+                    <a href="contact.html" class="text-gray-500 hover:text-silk-gold px-3 py-2 text-sm uppercase tracking-wider font-medium transition-colors border-b-2 border-transparent hover:border-silk-gold">Contact</a>
+                </div>
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-silk-gold transition-colors"><i class="far fa-user text-lg"></i></a>
+                    <button class="text-gray-600 hover:text-silk-gold transition-colors relative" onclick="window.location.href='shop.html'"><i class="fas fa-shopping-bag text-lg"></i></button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md">Home</a>
+                <a href="shop.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md">Shop</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-medium text-silk-gold bg-gray-50 rounded-md">About</a>
+                <a href="contact.html" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-silk-gold hover:bg-gray-50 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="pt-32 pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 mt-12 lg:mt-0 order-2 lg:order-1">
+                    <span class="text-silk-gold text-sm font-semibold tracking-widest uppercase mb-4 block">Our Heritage</span>
+                    <h1 class="text-4xl md:text-6xl font-serif font-bold text-silk-dark mb-6 leading-tight">Crafting Confidence<br>Through Nature</h1>
+                    <p class="text-lg text-gray-600 mb-6 font-light leading-relaxed">
+                        Born from a desire to combine the purity of botanical ingredients with cutting-edge dermatological science, Silkora was founded on a simple principle: skincare should be a luxurious, uncompromising ritual that delivers real results.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 font-light leading-relaxed">
+                        Every jar is meticulously crafted in small batches to ensure maximum potency and freshness, giving your skin the radiant, healthy glow it deserves.
+                    </p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Signature_of_John_Hancock.svg/1200px-Signature_of_John_Hancock.svg.png" alt="Founder Signature" class="h-12 opacity-40 mix-blend-multiply">
+                    <p class="mt-2 text-sm font-bold uppercase tracking-widest text-silk-dark">Founder & CEO</p>
+                </div>
+                <!-- Image Content -->
+                <div class="w-full lg:w-1/2 relative order-1 lg:order-2">
+                    <div class="absolute -inset-4 bg-silk-sand rounded-xl transform rotate-3 -z-10 transition-transform hover:rotate-6 duration-500"></div>
+                    <img src="assets/images/model.png" alt="Woman with glowing skin" class="w-full rounded-xl shadow-2xl object-cover h-[600px] z-10 relative">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-silk-dark mb-16">Our Core Philosophy</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <span class="text-5xl font-serif text-silk-sand block mb-4">01</span>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-widest text-silk-dark">Efficacy First</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">We don't compromise on results. Our formulas are rigorously tested to ensure they visibly improve skin texture, hydration, and tone.</p>
+                </div>
+                <div>
+                    <span class="text-5xl font-serif text-silk-sand block mb-4">02</span>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-widest text-silk-dark">Conscious Beauty</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">Our commitment to the planet is as strong as our commitment to your skin. We use sustainable packaging and ethically sourced ingredients.</p>
+                </div>
+                <div>
+                    <span class="text-5xl font-serif text-silk-sand block mb-4">03</span>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-widest text-silk-dark">Radical Transparency</h3>
+                    <p class="text-gray-500 font-light leading-relaxed">You deserve to know exactly what you are applying to your skin. We openly share our ingredient lists and their distinct benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-silk-bg border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <a href="index.html" class="font-serif text-2xl font-bold tracking-widest text-silk-dark mb-4 block">SILKORA</a>
+            <p class="text-gray-500 font-light text-sm mb-6 max-w-md mx-auto">Elevating your daily skincare routine into a luxurious ritual.</p>
+            <p class="text-gray-400 text-xs">&copy; 2026 Silkora Beauty. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
